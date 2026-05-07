@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSLP Lab Experiments</title>
+    <style>
+        :root { --bg: #f3f4f6; --card: #ffffff; --primary: #7c3aed; --primary-hover: #6d28d9; --text: #111827; --text-muted: #6b7280; --code-bg: #0f172a; --code-text: #e2e8f0; --border: #e5e7eb; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 20px; line-height: 1.6; }
+        header { text-align: center; margin-bottom: 30px; }
+        header h1 { font-size: 2rem; color: var(--primary); margin-bottom: 5px; }
+        header p { color: var(--text-muted); }
+        .nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 25px; }
+        .nav button { padding: 10px 18px; border: 2px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; border-radius: 8px; font-weight: 600; transition: 0.2s; }
+        .nav button:hover { border-color: var(--primary); }
+        .nav button.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .exp-card { background: var(--card); padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); max-width: 1000px; margin: 0 auto 20px; display: none; }
+        .exp-card.active { display: block; animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        h2 { color: var(--primary); margin-bottom: 15px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+        h3 { margin: 18px 0 8px; font-size: 1.05rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        p, ul { margin-bottom: 10px; }
+        ul { padding-left: 20px; }
+        .code-wrapper { position: relative; background: var(--code-bg); color: var(--code-text); padding: 20px; border-radius: 8px; margin-top: 15px; overflow-x: auto; font-family: "Courier New", Courier, monospace; white-space: pre-wrap; font-size: 0.85rem; line-height: 1.5; }
+        .copy-btn { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: 0.2s; }
+        .copy-btn:hover { background: rgba(255,255,255,0.25); }
+        .copy-btn.copied { background: #22c55e; border-color: #22c55e; }
+        footer { text-align: center; margin-top: 40px; color: var(--text-muted); font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>PSLP Lab Experiments</h1>
+    <p>Aim, Theory, Problem Statements & Full Source Code</p>
+</header>
+
+<nav class="nav" id="nav">
+    <button class="active" data-target="exp1">Experiment 1</button>
+    <button data-target="exp2">Experiment 2</button>
+    <button data-target="exp3">Experiment 3</button>
+    <button data-target="exp4">Experiment 4</button>
+    <button data-target="exp5">Experiment 5</button>
+    <button data-target="exp7">Experiment 7</button>
+    <button data-target="exp8">Experiment 8</button>
+</nav>
+
+<main>
+    <!-- EXP 1 -->
+    <div id="exp1" class="exp-card active">
+        <h2>Experiment - 1</h2>
+        <h3>AIM:</h3>
+        <p>Installation of MATLAB and demonstration of simple programming concepts like matrix multiplication, loop, conditional statements and plotting.</p>
+        <h3>THEORY:</h3>
+        <p>MATLAB (Matrix Laboratory) is a high-level programming language and interactive environment developed by MathWorks. It is primarily used for numerical computation, matrix operations, data visualization, and algorithm development. Since MATLAB treats everything as a matrix, operations like scalar multiplication, matrix multiplication, and dot products can be performed easily. Functions like <code>plot()</code> enable users to create graphs of mathematical functions.</p>
+        <h3>PROBLEM STATEMENTS:</h3>
+        <ul>
+            <li>Scalar multiplication, matrix multiplication, dot product</li>
+            <li>For loop & While loop demonstration</li>
+            <li>Positive/Negative/Zero & Even/Odd checks</li>
+            <li>Plot sin(x) and sin(x) & cos(x) together</li>
+        </ul>
+        <div class="code-wrapper" id="code1">% EXPERIMENT 1: Basic MATLAB Operations
+clear; clc; close all;
+
+% 1. Scalar Multiplication of a Vector
+V = [1, 2, 3, 4, 5];
+k = 3;
+V_scaled = k * V;
+fprintf('1. Scalar Multiplication:\nOriginal: %s\nScaled:   %s\n\n', num2str(V), num2str(V_scaled));
+
+% 2. Matrix Multiplication
+A = [1, 2; 3, 4];
+B = [2, 0; 1, 2];
+C = A * B;
+disp('2. Matrix Multiplication:');
+disp('A ='); disp(A); disp('B ='); disp(B); disp('C = A*B ='); disp(C); disp('');
+
+% 3. Dot Product
+u = [1, 2, 3];
+w = [4, 5, 6];
+dot_val = dot(u, w);
+fprintf('3. Dot Product of u and w: %.2f\n\n', dot_val);
+
+% 4. For Loop
+fprintf('4. For Loop (Sum of 1 to 10):\n');
+sum_val = 0;
+for i = 1:10
+    sum_val = sum_val + i;
+end
+fprintf('Sum = %d\n\n', sum_val);
+
+% 5. While Loop
+fprintf('5. While Loop (Factorial of 5):\n');
+n = 5; fact = 1; counter = 1;
+while counter <= n
+    fact = fact * counter;
+    counter = counter + 1;
+end
+fprintf('Factorial = %d\n\n', fact);
+
+% 6. Check Positive, Negative or Zero
+num = -7;
+fprintf('6. Number %d is: ', num);
+if num > 0
+    disp('Positive');
+elseif num < 0
+    disp('Negative');
+else
+    disp('Zero');
+end
+
+% 7. Even or Odd
+num2 = 8;
+fprintf('7. Number %d is: ', num2);
+if mod(num2, 2) == 0
+    disp('Even');
+else
+    disp('Odd');
+end
+
+% 8. Plot sin(x)
+x = linspace(0, 2*pi, 100);
+y_sin = sin(x);
+figure; plot(x, y_sin, 'b', 'LineWidth', 2); grid on;
+title('Plot of sin(x)'); xlabel('x'); ylabel('sin(x)');
+
+% 9. Plot sin(x) & cos(x) together
+y_cos = cos(x);
+figure; plot(x, y_sin, 'b--', x, y_cos, 'r-', 'LineWidth', 2); grid on;
+title('Plot of sin(x) and cos(x)'); xlabel('x'); ylabel('Amplitude');
+legend('sin(x)', 'cos(x)');
+<button class="copy-btn" onclick="copyText('code1', this)">Copy</button>
+        </div>
+    </div>
+
+    <!-- EXP 2 -->
+    <div id="exp2" class="exp-card">
+        <h2>Experiment - 2</h2>
+        <h3>AIM:</h3>
+        <p>Program for demonstration of theoretical probability limits.</p>
+        <h3>THEORY:</h3>
+        <p>Theoretical probability = Favorable outcomes / Total outcomes. Experimental probability is calculated by performing trials. According to the Law of Large Numbers, as trials increase, experimental probability approaches theoretical probability. For a fair coin, P(Head)=P(Tail)=0.5.</p>
+        <h3>PROBLEM STATEMENTS:</h3>
+        <ul>
+            <li>Theoretical probability of even, 7, ≤6 on a die</li>
+            <li>Coin toss simulation for P(Tail) convergence</li>
+            <li>Compare experimental vs theoretical P(Head)</li>
+        </ul>
+        <div class="code-wrapper" id="code2">% EXPERIMENT 2: Theoretical Probability Limits
+clear; clc; close all;
+
+% 1. Theoretical Probability for Die Rolls
+total_outcomes = 6;
+p_even = 3 / total_outcomes;
+p_seven = 0 / total_outcomes;
+p_le6 = 6 / total_outcomes;
+
+fprintf('1. Theoretical Probabilities:\n');
+fprintf('   P(Even) = %.2f\n', p_even);
+fprintf('   P(7)    = %.2f\n', p_seven);
+fprintf('   P(<=6)  = %.2f\n\n', p_le6);
+
+% 2. Coin Toss Simulation - Convergence of P(Tail)
+fprintf('2. Coin Toss Simulation for Convergence:\n');
+trials = [10, 100, 1000, 10000, 100000];
+p_tail_exp = zeros(size(trials));
+
+for i = 1:length(trials)
+    N = trials(i);
+    tosses = randi([0, 1], 1, N); % 0=Head, 1=Tail
+    num_tails = sum(tosses);
+    p_tail_exp(i) = num_tails / N;
+    fprintf('   Trials: %6d | Experimental P(Tail) = %.4f\n', N, p_tail_exp(i));
+end
+
+figure;
+semilogx(trials, p_tail_exp, 'o-', 'LineWidth', 2, 'MarkerSize', 8);
+yline(0.5, 'r--', 'LineWidth', 1.5);
+grid on;
+title('Convergence of Experimental P(Tail) to Theoretical Value');
+xlabel('Number of Trials (log scale)'); ylabel('Experimental Probability');
+legend('Experimental P(Tail)', 'Theoretical P(Tail) = 0.5');
+
+% 3. Compare Experimental vs Theoretical P(Head)
+fprintf('\n3. Comparison for P(Head):\n');
+N_large = 50000;
+tosses_large = randi([0, 1], 1, N_large);
+num_heads = sum(tosses_large == 0);
+p_head_exp = num_heads / N_large;
+
+fprintf('   Experimental P(Head) = %.4f\n', p_head_exp);
+fprintf('   Theoretical P(Head)  = 0.5000\n');
+fprintf('   Absolute Error       = %.4f\n', abs(p_head_exp - 0.5));
+<button class="copy-btn" onclick="copyText('code2', this)">Copy</button>
+        </div>
+    </div>
+
+    <!-- EXP 3 -->
+    <div id="exp3" class="exp-card">
+        <h2>Experiment - 3</h2>
+        <h3>AIM:</h3>
+        <p>Fitting of Binomial distributions</p>
+        <h3>THEORY:</h3>
+        <p>A Binomial Distribution describes successes in <code>n</code> independent Bernoulli trials. PMF: <code>P(X=x) = C(n,x) * p^x * q^(n-x)</code>. Fitting involves taking observed data, estimating <code>n</code> and <code>p</code>, calculating theoretical probabilities, and comparing with observed frequencies.</p>
+        <h3>PROBLEM STATEMENTS:</h3>
+        <ul><li>Fitting for given <code>n</code> and <code>p</code></li><li>Fitting after computing mean and variance from data</li></ul>
+        <div class="code-wrapper" id="code3">% EXPERIMENT 3: Fitting of Binomial Distributions
+clear; clc; close all;
+
+% 1. Fitting for given n and p
+n1 = 10;
+p1 = 0.4;
+x1 = 0:n1;
+pmf1 = zeros(size(x1));
+
+for i = 1:length(x1)
+    pmf1(i) = nchoosek(n1, x1(i)) * (p1^x1(i)) * ((1-p1)^(n1-x1(i)));
+end
+
+fprintf('1. Binomial PMF for n=%d, p=%.1f:\n', n1, p1);
+for i = 1:length(x1)
+    fprintf('   P(X=%d) = %.4f\n', x1(i), pmf1(i));
+end
+
+figure;
+stem(x1, pmf1, 'filled', 'b', 'LineWidth', 2);
+grid on; title('Binomial Distribution PMF (n=10, p=0.4)');
+xlabel('Number of Successes (x)'); ylabel('Probability P(X=x)');
+
+% 2. Fitting after computing mean and variance
+fprintf('\n2. Fitting from Observed Mean and Variance:\n');
+mean_obs = 4.2;
+var_obs = 2.1;
+
+p_fit = 1 - (var_obs / mean_obs);
+n_fit = round(mean_obs / p_fit);
+
+fprintf('   Observed Mean = %.2f, Variance = %.2f\n', mean_obs, var_obs);
+fprintf('   Fitted p = %.4f\n', p_fit);
+fprintf('   Fitted n = %d\n\n', n_fit);
+
+x2 = 0:n_fit;
+pmf2 = zeros(size(x2));
+for i = 1:length(x2)
+    pmf2(i) = nchoosek(n_fit, x2(i)) * (p_fit^x2(i)) * ((1-p_fit)^(n_fit-x2(i)));
+end
+
+figure;
+stem(x2, pmf2, 'filled', 'r', 'LineWidth', 2);
+grid on; title(['Fitted Binomial (n=' num2str(n_fit) ', p=' num2str(p_fit) ')']);
+xlabel('Number of Successes (x)'); ylabel('Probability P(X=x)');
+<button class="copy-btn" onclick="copyText('code3', this)">Copy</button>
+        </div>
+    </div>
+
+    <!-- EXP 4 -->
+    <div id="exp4" class="exp-card">
+        <h2>Experiment - 4</h2>
+        <h3>AIM:</h3>
+        <p>Fitting of poisson distribution</p>
+        <h3>THEORY:</h3>
+        <p>The Poisson distribution is a discrete probability distribution that describes the number of times an event occurs in a fixed interval of time or space, when: Events occur independently, The average rate(mean) is constant, Two events cannot occur at exactly the same instant. Formula: <code>P(X=x) = (e^-λ * λ^x) / x!</code> where <code>λ = mean</code>. Appropriate when: Data represent number of occurrences, Events are rare, Mean ≈ Variance, Observations are independent.</p>
+        <h3>PROBLEM STATEMENTS:</h3>
+        <ul>
+            <li>To fit a poisson distribution for a given value of λ</li>
+            <li>To fit after computing the mean of data.</li>
+        </ul>
+        <div class="code-wrapper" id="code4">% EXPERIMENT 4: Fitting of Poisson Distribution
+clear; clc; close all;
+
+% Given Observed Data
+x = 0:5; % Number of occurrences
+observed_freq = [5, 18, 30, 27, 15, 5]; % Observed frequencies
+N = sum(observed_freq); % Total number of observations
+
+% METHOD 1: Fitting for a given value of lambda
+lambda_given = 3.0; % Given mean value
+pmf_given = zeros(size(x));
+theoretical_freq_given = zeros(size(x));
+
+fprintf('METHOD 1: Fitting with Given Lambda = %.2f\n', lambda_given);
+for i = 1:length(x)
+    pmf_given(i) = (exp(-lambda_given) * (lambda_given^x(i))) / factorial(x(i));
+    theoretical_freq_given(i) = N * pmf_given(i);
+    fprintf('   P(X=%d) = %.4f | Theoretical Frequency = %.2f\n', x(i), pmf_given(i), theoretical_freq_given(i));
+end
+
+% METHOD 2: Fitting after computing mean from data
+fprintf('\nMETHOD 2: Fitting with Computed Mean\n');
+sum_xf = 0;
+for i = 1:length(x)
+    sum_xf = sum_xf + (x(i) * observed_freq(i));
+end
+mean_calculated = sum_xf / N;
+lambda_est = mean_calculated;
+
+pmf_est = zeros(size(x));
+theoretical_freq_est = zeros(size(x));
+
+fprintf('   Computed Mean (Lambda) = %.4f\n\n', lambda_est);
+for i = 1:length(x)
+    pmf_est(i) = (exp(-lambda_est) * (lambda_est^x(i))) / factorial(x(i));
+    theoretical_freq_est(i) = N * pmf_est(i);
+    fprintf('   P(X=%d) = %.4f | Theoretical Frequency = %.2f\n', x(i), pmf_est(i), theoretical_freq_est(i));
+end
+
+% Plot Comparison
+figure;
+plot(x, observed_freq, 'ko-', 'LineWidth', 2, 'MarkerSize', 8, 'MarkerFaceColor', 'b');
+hold on;
+plot(x, theoretical_freq_given, 'rs--', 'LineWidth', 1.5, 'MarkerSize', 6);
+plot(x, theoretical_freq_est, 'g^--', 'LineWidth', 1.5, 'MarkerSize', 6);
+grid on;
+title('Fitting of Poisson Distribution');
+xlabel('Number of Occurrences (x)');
+ylabel('Frequency');
+legend('Observed Data', 'Fitted (Given \lambda)', 'Fitted (Computed \lambda)', 'Location', 'best');
+hold off;
+<button class="copy-btn" onclick="copyText('code4', this)">Copy</button>
+        </div>
+    </div>
+
+    <!-- EXP 5 -->
+    <div id="exp5" class="exp-card">
+        <h2>Experiment - 5</h2>
+        <h3>AIM:</h3>
+        <p>To Construct And Analyse The Joint Probability Distribution Of Two Random Variables, Obtain Marginal Probability Distributions And Study Dependence Between Variables Using Co-Variance And Co-Relation.</p>
+        <h3>THEORY:</h3>
+        <p><strong>Joint Distribution:</strong> <code>P(X=x, Y=y)</code> with properties: <code>≥0</code>, sum=1.<br><strong>Marginal:</strong> <code>P(X=x)=ΣP(X,Y)</code>, <code>P(Y=y)=ΣP(X,Y)</code>.<br><strong>Independence:</strong> <code>P(X,Y)=P(X)P(Y)</code>.<br><strong>Covariance:</strong> <code>Cov(X,Y)=E(XY)-E(X)E(Y)</code>.</p>
+        <h3>PROBLEM STATEMENT:</h3>
+        <p>Write a MATLAB program that analyzes a given joint probability distribution by verifying validity, computing marginals, expectations, covariance, correlation coefficient, and testing independence.</p>
+        <div class="code-wrapper" id="code5">% EXPERIMENT 5: Joint Probability Distribution Analysis
+clear; clc; close all;
+
+% Given Joint PMF Matrix P(X, Y)
+P = [0.10, 0.15, 0.05;
+     0.20, 0.25, 0.10;
+     0.10, 0.05, 0.00];
+
+% 1. Validity Check
+total_prob = sum(P(:));
+fprintf('1. Validity Check:\n');
+fprintf('   Sum of all probabilities = %.4f\n', total_prob);
+if abs(total_prob - 1) < 1e-6
+    disp('   -> Valid Joint PMF (Sum = 1)');
+else
+    disp('   -> Invalid Joint PMF');
+end
+if all(P(:) >= 0)
+    disp('   -> All probabilities >= 0\n');
+else
+    disp('   -> Invalid: Negative probabilities found\n');
+end
+
+% 2. Marginal Distributions
+px = sum(P, 2); % Marginal P(X)
+py = sum(P, 1); % Marginal P(Y)
+fprintf('2. Marginal Distributions:\n');
+fprintf('   P(X): '); disp(px');
+fprintf('   P(Y): '); disp(py); disp('');
+
+% 3. Expectations and Covariance/Correlation
+x_vals = 1:3;
+y_vals = 1:3;
+[X, Y] = meshgrid(x_vals, y_vals);
+
+EX  = sum(sum(X .* P));
+EY  = sum(sum(Y .* P));
+EX2 = sum(sum(X.^2 .* P));
+EY2 = sum(sum(Y.^2 .* P));
+EXY = sum(sum(X .* Y .* P));
+
+VarX = EX2 - EX^2;
+VarY = EY2 - EY^2;
+CovXY = EXY - EX*EY;
+
+if VarX > 0 && VarY > 0
+    CorrXY = CovXY / sqrt(VarX * VarY);
+else
+    CorrXY = 0;
+end
+
+fprintf('3. Statistical Measures:\n');
+fprintf('   E[X]      = %.4f\n', EX);
+fprintf('   E[Y]      = %.4f\n', EY);
+fprintf('   Var(X)    = %.4f\n', VarX);
+fprintf('   Var(Y)    = %.4f\n', VarY);
+fprintf('   Cov(X,Y)  = %.4f\n', CovXY);
+fprintf('   Corr(X,Y) = %.4f\n\n', CorrXY);
+
+% 4. Test for Independence
+fprintf('4. Independence Test:\n');
+P_ind = px * py;
+diff_mat = abs(P - P_ind);
+if all(diff_mat(:) < 1e-6)
+    disp('   X and Y are INDEPENDENT (P(X,Y) = P(X)P(Y))');
+else
+    disp('   X and Y are DEPENDENT (P(X,Y) != P(X)P(Y))');
+end
+<button class="copy-btn" onclick="copyText('code5', this)">Copy</button>
+        </div>
+    </div>
+
+    <!-- EXP 7 -->
+    <div id="exp7" class="exp-card">
+        <h2>Experiment - 7</h2>
+        <h3>AIM:</h3>
+        <p>Fitting of Linear Regression line through given dataset and testing of goodness of fit using mean error.</p>
+        <h3>THEORY:</h3>
+        <p>Linear regression models relationship between independent <code>x</code> and dependent <code>y</code> variables as <code>y = a + bx</code>. Parameters <code>a</code> (intercept) and <code>b</code> (slope) are found via Least Squares Method. Goodness of fit is evaluated using Mean Error: <code>Mean Error = Σ(y_obs - y_pred)/n</code>.</p>
+        <h3>PROBLEM STATEMENT:</h3>
+        <p>Fit <code>y = a + bx</code> using least squares, evaluate goodness of fit by calculating mean error between observed and predicted values.</p>
+        <div class="code-wrapper" id="code7">% EXPERIMENT 7: Linear Regression & Goodness of Fit
+clear; clc; close all;
+
+% Given Dataset
+x = [1, 2, 3, 4, 5]';
+y = [2.1, 3.9, 6.2, 8.1, 9.8]';
+n = length(x);
+
+fprintf('Given Data:\n');
+for i = 1:n
+    fprintf('   x=%d, y=%.2f\n', x(i), y(i));
+end
+disp('');
+
+% Least Squares Method Formulas
+Sx  = sum(x);
+Sy  = sum(y);
+Sxx = sum(x.^2);
+Sxy = sum(x .* y);
+
+% Calculate slope (b) and intercept (a)
+denominator = (n * Sxx) - (Sx^2);
+b = ((n * Sxy) - (Sx * Sy)) / denominator;
+a = (Sy - b * Sx) / n;
+
+fprintf('Least Squares Regression Parameters:\n');
+fprintf('   Slope (b)     = %.4f\n', b);
+fprintf('   Intercept (a) = %.4f\n', a);
+fprintf('   Equation: y = %.4f + %.4f*x\n\n', a, b);
+
+% Predicted Values and Errors
+y_pred = a + b * x;
+errors = y - y_pred;
+mean_error = mean(errors);
+sum_sq_error = sum(errors.^2);
+
+fprintf('Goodness of Fit:\n');
+for i = 1:n
+    fprintf('   x=%d | Observed=%.2f | Predicted=%.4f | Error=%.4f\n', x(i), y(i), y_pred(i), errors(i));
+end
+fprintf('\n   Mean Error        = %.4f\n', mean_error);
+fprintf('   Sum Squared Error = %.4f\n\n', sum_sq_error);
+
+% Plotting
+figure;
+plot(x, y, 'ko', 'MarkerSize', 10, 'MarkerFaceColor', 'b', 'LineWidth', 1.5);
+hold on;
+plot(x, y_pred, 'r-', 'LineWidth', 2);
+grid on;
+title('Linear Regression: Observed Data vs Fitted Line');
+xlabel('Independent Variable (x)');
+ylabel('Dependent Variable (y)');
+legend('Observed Data', 'Regression Line (y = a + bx)', 'Location', 'northwest');
+hold off;
+<button class="copy-btn" onclick="copyText('code7', this)">Copy</button>
+        </div>
+    </div>
+
+    <!-- EXP 8 -->
+    <div id="exp8" class="exp-card">
+        <h2>Experiment - 8</h2>
+        <h3>AIM:</h3>
+        <p>To solve a Linear programming Problem(LLP) of three variables using simplex method.</p>
+        <h3>THEORY:</h3>
+        <p>The Simplex Method is an iterative technique used to solve Linear Programming Problems (LPP), where a linear objective function is optimized subject to linear constraints. It is based on the fundamental theorem of LPP, which states that if there is an optimal solution to an LPP then at least one optimal solution is a basic solution. Inequalities are converted into equations by introducing slack variables. The problem is represented in a tableau form. At each step, a pivot element is selected based on the most negative coefficient in the objective row, and row operations are performed. The process continues until all coefficients in the objective row become non-negative. It is not guaranteed to always yield a finite optimal solution (may be unbounded or infeasible).</p>
+        <h3>PROBLEM STATEMENT:</h3>
+        <p>Solve the following Linear Programming Problem using the Simplex Method:<br>Maximize: <code>Z = 3x₁ + 2x₂ + 5x₃</code><br>Subject to:<br><code>x₁ + 2x₂ + x₃ ≤ 430</code><br><code>3x₁ + 2x₃ ≤ 460</code><br><code>x₁ + 4x₂ ≤ 420</code><br>with <code>x₁, x₂, x₃ ≥ 0</code></p>
+        <div class="code-wrapper" id="code8">% EXPERIMENT 8: Linear Programming Problem (Simplex Method)
+clear; clc; close all;
+
+fprintf('EXPERIMENT 8: Solving 3-Variable LPP using Simplex Method\n');
+fprintf('=====================================================\n');
+
+% Objective Function Coefficients (f = -c for maximization in linprog)
+% Maximize Z = 3*x1 + 2*x2 + 5*x3  => Minimize -Z
+f = [-3; -2; -5];
+
+% Inequality Constraints (A*x <= b)
+A = [1,  2, 1;
+     3,  0, 2;
+     1,  4, 0];
+b = [430; 460; 420];
+
+% Variable Lower Bounds (x >= 0)
+lb = [0; 0; 0];
+
+fprintf('Step 1: Define Objective Function and Constraints\n');
+fprintf('Objective: Maximize Z = 3x1 + 2x2 + 5x3\n');
+fprintf('Constraints: A*x <= b\n');
+fprintf('Non-negativity: x1, x2, x3 >= 0\n\n');
+
+fprintf('Step 2: Solve using MATLAB Simplex Algorithm (linprog)\n');
+options = optimoptions('linprog', 'Algorithm', 'dual-simplex', 'Display', 'off');
+[x_opt, fval, exitflag, output] = linprog(f, A, [], [], [], lb, [], options);
+
+fprintf('\nStep 3: Results\n');
+if exitflag == 1
+    fprintf('Optimal solution found!\n');
+    x1 = x_opt(1);
+    x2 = x_opt(2);
+    x3 = x_opt(3);
+    Z_max = -fval; % Convert back to maximization
+
+    fprintf('x1 = %.4f\n', x1);
+    fprintf('x2 = %.4f\n', x2);
+    fprintf('x3 = %.4f\n', x3);
+    fprintf('Maximum Z = %.4f\n', Z_max);
+    fprintf('Simplex Iterations Used: %d\n', output.iterations);
+else
+    disp('No optimal solution found. Problem may be unbounded or infeasible.');
+end
+<button class="copy-btn" onclick="copyText('code8', this)">Copy</button>
+        </div>
+    </div>
+</main>
+
+<footer>
+    Mayank Kumar | 06817749524 | CSAM-B
+</footer>
+
+<script>
+    const navBtns = document.querySelectorAll('#nav button');
+    const expCards = document.querySelectorAll('.exp-card');
+
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            navBtns.forEach(b => b.classList.remove('active'));
+            expCards.forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(btn.dataset.target).classList.add('active');
+        });
+    });
+
+    function copyText(containerId, btn) {
+        const container = document.getElementById(containerId);
+        const tempClone = container.cloneNode(true);
+        const tempBtn = tempClone.querySelector('.copy-btn');
+        if (tempBtn) tempBtn.remove();
+        const textToCopy = tempClone.innerText.trim();
+        
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            btn.textContent = 'Copied!';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.textContent = 'Copy';
+                btn.classList.remove('copied');
+            }, 2000);
+        }).catch(() => alert('Failed to copy text'));
+    }
+</script>
+
+</body>
+</html>
